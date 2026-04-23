@@ -1,17 +1,71 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Add New Item</ion-title>
+    <ion-button slot="end" fill="clear" color="light" (click)="showHelp()">
+      <ion-icon name="help-circle-outline" slot="icon-only"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding" fullscreen>
+  <ion-card class="form-card">
+    <ion-card-header>
+      <ion-card-title>Item Details</ion-card-title>
+      <ion-card-subtitle>Fill in information to add new inventory</ion-card-subtitle>
+    </ion-card-header>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+    <ion-card-content>
+      <form [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+        <ion-input label="Item Name *" formControlName="item_name" placeholder="Enter item name" class="form-input" required></ion-input>
+
+        <ion-select label="Category *" formControlName="category" placeholder="Select category" class="form-input" required>
+          <ion-select-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</ion-select-option>
+        </ion-select>
+
+        <ion-input label="Quantity *" formControlName="quantity" placeholder="Enter quantity" type="number" class="form-input" required></ion-input>
+
+        <ion-input label="Price *" formControlName="price" placeholder="Enter price" type="number" class="form-input" required></ion-input>
+
+        <ion-input label="Supplier Name *" formControlName="supplier_name" placeholder="Enter supplier name" class="form-input" required></ion-input>
+
+        <ion-select label="Stock Status *" formControlName="stock_status" placeholder="Select stock status" class="form-input" required>
+          <ion-select-option *ngFor="let status of stockStatuses" [value]="status">{{ status }}</ion-select-option>
+        </ion-select>
+
+        <ion-toggle formControlName="featured_item" class="form-toggle">Featured Item</ion-toggle>
+
+        <ion-input label="Special Note (Optional)" formControlName="special_note" placeholder="Enter special note" class="form-input"></ion-input>
+
+        <ion-button type="submit" expand="block" color="primary" class="submit-btn">Add Item</ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="featured-section">
+    <ion-text color="primary"><h2>Featured Items</h2></ion-text>
+
+    <ion-spinner *ngIf="isLoading" class="loading-spinner"></ion-spinner>
+
+    <div *ngIf="!isLoading && featuredItems.length === 0" class="empty-state">
+      <ion-icon name="star-outline" size="large" color="medium"></ion-icon>
+      <p>No featured items yet</p>
+    </div>
+
+    <ion-card *ngFor="let item of featuredItems" class="item-card">
+      <ion-card-header>
+        <ion-card-title>{{ item.item_name }}</ion-card-title>
+        <ion-card-subtitle>{{ item.category }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="info-row">
+          <span>Stock: {{ item.quantity }}</span>
+          <ion-badge [class]="getStatusClass(item.stock_status)">{{ item.stock_status }}</ion-badge>
+        </div>
+        <div class="info-row">
+          <span>Price: ${{ item.price }}</span>
+          <span>Supplier: {{ item.supplier_name }}</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
 </ion-content>

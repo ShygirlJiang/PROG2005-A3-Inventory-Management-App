@@ -1,0 +1,66 @@
+// src/app/tab1/tab1.page.scss
+ion-content {
+  --background: #f5f7fa;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  color: #8c8c8c;
+
+  ion-icon {
+    font-size: 60px;
+    margin-bottom: 12px;
+  }
+}
+
+.item-card {
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+  overflow: hidden;
+
+  ion-card-header {
+    padding-bottom: 8px;
+  }
+
+  .item-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+}
+
+.item-info {
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .note {
+    margin-top: 8px;
+    color: #666;
+    font-size: 13px;
+  }
+}
+
+.status-in {
+  background: #e6f7ef;
+  color: #00b42a;
+}
+.status-low {
+  background: #fff7e6;
+  color: #ff7d00;
+}
+.status-out {
+  background: #fee7e6;
+  color: #f53f3f;
+}

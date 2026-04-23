@@ -1,17 +1,62 @@
-<ion-header [translucent]="true">
+<!-- src/app/tab1/tab1.page.html -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Inventory List</ion-title>
+    <!-- Help Button (Required) -->
+    <ion-button slot="end" fill="clear" color="light" (click)="showHelp()">
+      <ion-icon name="help-circle-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+
+  <!-- Search Bar -->
   <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+    <ion-searchbar
+      [(ngModel)]="searchKeyword"
+      (ionInput)="onSearch()"
+      placeholder="Search by item name"
+      animated
+      clear-icon
+    ></ion-searchbar>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding" fullscreen>
+  <!-- Pull to Refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingText="Pull to refresh"
+      refreshingText="Loading...">
+    </ion-refresher-content>
+  </ion-refresher>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <!-- Empty State -->
+  <div *ngIf="filteredItems.length === 0" class="empty-state">
+    <ion-icon name="cube-outline" size="large" color="medium"></ion-icon>
+    <p>No matching items</p>
+  </div>
+
+  <!-- Item Card List -->
+  <ion-card *ngFor="let item of filteredItems" class="item-card">
+    <ion-card-header>
+      <ion-card-title class="item-title">
+        {{ item.item_name }}
+        <ion-badge *ngIf="item.featured_item === 1" color="warning">Featured</ion-badge>
+      </ion-card-title>
+      <ion-card-subtitle>{{ item.category }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="item-info">
+        <div class="info-row">
+          <span>Stock: {{ item.quantity }}</span>
+          <ion-badge [class]="getStatusClass(item.stock_status)">{{ item.stock_status }}</ion-badge>
+        </div>
+        <div class="info-row">
+          <span>Price: ${{ item.price }}</span>
+          <span>Supplier: {{ item.supplier_name }}</span>
+        </div>
+        <p class="note" *ngIf="item.special_note">Note: {{ item.special_note }}</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

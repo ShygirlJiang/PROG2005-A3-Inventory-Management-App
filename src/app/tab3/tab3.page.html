@@ -1,17 +1,72 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Edit / Delete Item</ion-title>
+    <ion-button slot="end" fill="clear" color="light" (click)="showHelp()">
+      <ion-icon name="help-circle-outline" slot="icon-only"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding" fullscreen>
+  <!-- 搜索按钮 -->
+  <ion-button expand="block" color="tertiary" (click)="loadItemByName()" class="search-btn">
+    <ion-icon name="search-outline" slot="start"></ion-icon>
+    Search Item by Name
+  </ion-button>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <!-- 加载动画 -->
+  <ion-spinner *ngIf="isLoading" class="loading-spinner"></ion-spinner>
+
+  <!-- 编辑表单卡片 -->
+  <ion-card class="form-card" *ngIf="selectedItem">
+    <ion-card-header>
+      <ion-card-title>Edit Inventory Item</ion-card-title>
+      <ion-card-subtitle>Update item details</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="editForm">
+        <ion-input label="Item Name" formControlName="item_name" [disabled]="true" class="form-input"></ion-input>
+
+        <ion-select label="Category *" formControlName="category" class="form-input">
+          <ion-select-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</ion-select-option>
+        </ion-select>
+
+        <ion-input label="Quantity *" formControlName="quantity" type="number" class="form-input"></ion-input>
+        <ion-input label="Price *" formControlName="price" type="number" class="form-input"></ion-input>
+        <ion-input label="Supplier *" formControlName="supplier_name" class="form-input"></ion-input>
+
+        <ion-select label="Stock Status *" formControlName="stock_status" class="form-input">
+          <ion-select-option *ngFor="let s of stockStatuses" [value]="s">{{ s }}</ion-select-option>
+        </ion-select>
+
+        <ion-toggle formControlName="featured_item" class="form-toggle">Featured Item</ion-toggle>
+        <ion-input label="Special Note" formControlName="special_note" class="form-input"></ion-input>
+
+        <!-- 操作按钮 -->
+        <div class="action-row">
+          <ion-button color="success" expand="block" (click)="updateItem()" class="action-btn">
+            <ion-icon name="save-outline" slot="start"></ion-icon>Update
+          </ion-button>
+          <ion-button color="danger" expand="block" (click)="deleteItem()" class="action-btn">
+            <ion-icon name="trash-outline" slot="start"></ion-icon>Delete
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- 隐私安全卡片 -->
+  <ion-card class="privacy-card">
+    <ion-card-header color="primary">
+      <ion-card-title>Privacy & Security Statement</ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="privacy-content">
+      <p>✅ All data transmitted over HTTPS encryption</p>
+      <p>✅ Strict input validation to prevent invalid data</p>
+      <p>✅ Critical system items (Laptop) are protected from deletion</p>
+      <p>✅ No personal user data is collected or stored</p>
+      <p>✅ API access is restricted and logged for security</p>
+      <p>✅ Data is only used for inventory management purposes</p>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
